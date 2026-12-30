@@ -1,16 +1,103 @@
-<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anurag • App Assistant</title>
+<!doctype html>
+<html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anurag AI • Workspace</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#162f42;font:16px/1.55 "Segoe UI",sans-serif}main{width:min(880px,92%);margin:32px auto}header,form,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:38px;font-weight:bold}small{font-size:13px;color:#446478}strong{background:#c7f6e4;color:#075b49;border-radius:24px;padding:6px 15px;font-size:13px}section{padding:clamp(18px,4vw,38px);background:#102f43;color:white;border-radius:24px}h1{font-size:clamp(26px,5vw,40px);letter-spacing:-1px;margin:0 0 18px}input,button{font:inherit;border:0;border-radius:12px;padding:13px 16px}input{flex:1;min-width:0;width:100%;border:1px solid #d7e0eb}button{cursor:pointer;color:#083a35;background:#68e0b7;font-weight:600}button:hover{filter:brightness(.94)}p{margin:12px 0 0}section p{color:#cae3ed;font-size:14px}.row{margin:24px 0 14px}.row input{max-width:220px;padding:9px 12px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(173px,100%),1fr));gap:12px}#grid button{text-align:left;color:#173a55;background:white;border:1px solid #dee6ed;overflow-wrap:anywhere}small{display:block;font-weight:400}#plan,details{padding:18px;background:white;border-radius:16px;margin-top:16px}#plan button{margin:10px 8px 0 0}summary{cursor:pointer;font-weight:bold}#forget{margin-top:12px;background:#edf2f6}#status{color:#17685b}footer{margin:24px 0;color:#4a6375;font-size:14px}
+*{box-sizing:border-box}body{margin:0;color:#19233f;font:15px/1.55 'Segoe UI',Arial,sans-serif;background:#f9faff;--blue:#5145e5;--line:#e2e6f2;--grey:#616e88}
+button,input,select,textarea,a{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}button{border:0;background:none}button,a,.flex,header{display:inline-flex;align-items:center;gap:10px}button,a{font-weight:550;padding:10px 14px;border-radius:12px;transition:background .16s,transform .16s}button:hover,a:hover{background:#ecedff;color:#4135c2}button:active{transform:scale(.98)}svg{width:20px;height:20px;flex:none;vertical-align:middle}
+aside{position:fixed;inset:0 auto 0 0;background:#fff;width:235px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px;padding:24px 17px;overflow:auto;z-index:4}
+.brand{font-size:21px;letter-spacing:-.9px;font-weight:700;padding:0 8px 23px}.logo{display:grid;place-items:center;width:37px;height:37px;background:linear-gradient(135deg,#7868fc,#372bc4);color:white;border-radius:12px;box-shadow:0 5px 12px #5242d52a}.logo svg{width:27px;height:27px}
+.primary{background:var(--blue);color:white;justify-content:center}.primary:hover{color:white;background:#3c32c6}
+aside button{color:#53607b;padding:11px 14px;font-size:14px}.active{color:var(--blue);background:#f0efff}.label{font-size:11px;color:#8590a7;letter-spacing:1.6px;font-weight:700;margin:23px 14px 6px}
+main{margin-left:235px;min-height:100vh;background:radial-gradient(ellipse at 65% 13%,#e5e8ff,transparent 50%),linear-gradient(#f5f7ff,#fafbff 73%);position:relative;overflow:hidden}
+header{display:flex;justify-content:space-between;padding:23px 4%;font-size:14px;position:relative;z-index:1}
+#mode{color:#51607a;background:#ffffffbd;border:1px solid var(--line);border-radius:24px;padding:7px 13px;font-size:13px}#mode:before{content:"";width:8px;height:8px;border-radius:50%;background:#18b687;box-shadow:0 0 0 4px #dafff3}
+#art{position:absolute;top:60px;width:100%;height:340px;pointer-events:none}
+.wrap{position:relative;width:min(900px,91%);margin:53px auto 30px}
+h1{text-align:center;font-size:clamp(32px,4vw,51px);line-height:1.2;letter-spacing:-2.2px;margin:0}h1 span{background:linear-gradient(105deg,#414ef2,#994ae0);background-clip:text;color:transparent}
+p{margin:6px 0 16px;color:var(--grey)}.intro{text-align:center;font-size:17px;margin:10px 0 28px}
+form{background:white;border:1px solid #cdd1fb;box-shadow:0 16px 48px #38389b13,0 0 0 5px #ffffff80;padding:19px;border-radius:24px}
+textarea,input,select{padding:11px 13px;background:white;border:1px solid #dce0ed;border-radius:11px;max-width:100%;width:100%;margin:5px 0 12px}textarea{resize:vertical;min-height:105px}
+#q{font-size:18px;padding:3px 5px;outline:none;min-height:68px;border:none;margin:0;resize:none}form:focus-within{border-color:#8479ff}
+.flex{display:flex;flex-wrap:wrap}.end{margin-left:auto}.soft{background:#f3f5fb;font-size:14px}.icon{padding:11px}.line{border:1px solid var(--line);background:white;font-size:14px}
+h2{font-size:19px;letter-spacing:-.5px;margin:28px 0 13px}h3{margin:12px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:1px solid var(--line);background:#fff;padding:18px;display:block;text-align:left;box-shadow:0 4px 9px #26397503;border-radius:18px}.card:hover{transform:translateY(-3px);background:white;border-color:#c0bafb;box-shadow:0 10px 18px #4842870d}
+.tile{border-radius:12px;display:inline-grid;place-items:center;width:41px;height:41px;margin-bottom:14px;background:var(--tint);color:var(--tone)}.tile svg{width:23px;height:23px}
+small{font-size:13px;color:var(--grey);font-weight:400;display:block;overflow-wrap:anywhere}.card b{display:block;margin-bottom:4px}.card>svg{float:right;color:#99a4bb;width:17px}
+#examples{gap:9px}#examples button{font-size:13px;background:#fff;color:#47546e;border:1px solid var(--line);border-radius:30px;padding:8px 13px}#examples button:hover{border-color:#948afa}
+dialog{width:min(610px,95vw);max-height:88dvh;padding:24px;border-radius:22px;border:1px solid var(--line);box-shadow:0 24px 90px #0b17553b;color:inherit}dialog::backdrop{background:#18234755;backdrop-filter:blur(5px)}dialog h2{margin:0;font-size:22px}dialog>.flex{margin-bottom:15px}
+#result{margin-top:22px;padding:18px;border:1px solid var(--line);background:white;border-radius:18px;overflow-wrap:anywhere}#result:empty,#menu,[hidden]{display:none!important}#result button,#result a,#content button,#content a{margin:4px 5px 4px 0}pre{white-space:pre-wrap;font:inherit;max-height:40vh;overflow:auto;overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}label{font-size:14px;font-weight:600;display:block}.foot{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}
+#notice{color:#a03c20}#notice:empty{display:none}.avatar{background:#e5e6ff;color:#5242bd;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;font-weight:700}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}aside{width:200px}main{margin-left:200px}.brand{font-size:18px;padding-left:0}.wrap{margin-top:35px}}
+@media(max-width:760px){aside{display:none}aside.open{display:flex;width:245px;box-shadow:0 0 0 100vw #18234755}main{margin:0}#menu{display:inline-flex!important}header{padding:12px}.wrap{margin-top:35px}.intro{font-size:15px}.card{padding:14px}.cards{gap:10px}form{padding:13px}#q{font-size:16px}.hide{display:none}.flex{gap:6px}dialog{padding:16px}h1{letter-spacing:-1.3px}.tile{margin-bottom:9px}button,a{padding:10px}#art{top:10px}}
 </style>
-<main><header>◈ &nbsp; ANURAG &nbsp; / &nbsp; App Assistant <strong id="mode"></strong></header>
-<section><h1>Kaunsi app kholni hai?</h1><form id="ask"><input id="q" aria-label="Command" maxlength="160" placeholder="Gmail aur Drive kholo" required autocomplete="off"><button>Plan dekhein →</button></form><p>Try karein &nbsp; “मेल खोलो” &nbsp; · &nbsp; “spreadsheet kholo” &nbsp; · &nbsp; “WhatsApp aur Gmail”</p></section>
-<div id="plan" hidden></div><p id="status" role="status"></p>
-<div class="row"><b id="count"></b><input id="filter" type="search" placeholder="App dhoondhein" aria-label="Search apps"></div><div id="grid"></div>
-<details><summary>Apni command kaise sikhayein?</summary><p>Command likhein, phir neeche se ek app select karein. “Yaad rakhein” se pairing is browser mein save hogi. Agli baar assistant milti-julti command par bhi suggestion de sakta hai. Private data ya password na likhein.</p><div id="saved"></div><button id="forget">Saved commands hataayein</button></details>
-<footer id="note"></footer></main>
+<aside id="side">
+<div class="brand flex"><span class="logo" data-i="spark"></span>Anurag AI</div>
+<button class="primary" data-do="new" data-i="plus">New task</button>
+<div class="label">WORKSPACE</div>
+<button class="active" data-do="home" data-i="home">Home</button>
+<button data-do="apps" data-i="grid">All apps</button>
+<button data-do="shortcuts" data-i="bolt">My shortcuts</button>
+<button data-do="notes" data-i="note">My notes</button>
+<div class="label">TOOLS</div>
+<button data-do="excel" data-i="sheet">Excel match</button>
+<button data-do="pdf" data-i="file">PDF tools</button>
+<button data-do="write" data-i="mail">Email &amp; messages</button>
+<button data-do="ai" data-i="spark">AI chat</button>
+<div class="foot"><button data-i="pc" data-do="pc">Windows setup</button>
+<div class="flex" style="padding:12px"><span class="avatar">AP</span><div><b>Anurag Patel</b><small>Personal workspace</small></div></div></div>
+</aside>
+<main>
+<svg id="art" viewBox="0 0 1200 350" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#55b9ff"/><stop offset=".39" stop-color="#8583fc" stop-opacity=".05"/><stop offset=".62" stop-color="#9587fc" stop-opacity=".05"/><stop offset="1" stop-color="#ae77fa"/></linearGradient></defs></svg>
+<header><div class="flex"><button id="menu" aria-label="Menu" data-i="menu"></button><b>Workspace</b><span class="hide" style="color:#a2aac1"> / </span><span class="hide" style="color:#697590">Home</span></div><div class="flex"><button id="mode" data-do="pc">Web mode</button><button class="icon line" aria-label="Help" data-do="help" data-i="help"></button></div></header>
+<div class="wrap">
+<h1>Namaste, <span>Anurag</span></h1>
+<p class="intro">Aaj kya karna hai? Likhiye ya boliye.</p>
+<form id="ask">
+<textarea id="q" aria-label="Your task" rows="2" maxlength="5000" placeholder="Sales Qty ko Product List se match karo…"></textarea>
+<div class="flex"><button type="button" data-i="clip" class="soft" data-do="files">Files</button><button type="button" class="soft" data-do="apps" data-i="grid">Apps</button>
+<button class="end icon soft" type="button" aria-label="Voice input" title="Voice input" id="mic" data-i="mic"></button><button class="primary" data-i="arrow" aria-label="Plan task"><span class="hide">Plan task</span></button></div>
+<small id="voice"></small></form>
+<div id="result" aria-live="polite"></div>
+<h2>Quick actions</h2><div class="cards" id="cards"></div>
+<h2>Try a command</h2><div id="examples" class="flex"></div>
+</div></main>
+<dialog id="dialog" aria-labelledby="title"><div class="flex"><h2 id="title"></h2><button class="end icon soft" aria-label="Close" id="close" data-i="x"></button></div><div id="content"></div><p id="notice" role="status"></p></dialog>
 <script>
+'use strict'
 const cfg=/*CONFIG*/null, $=id=>document.getElementById(id)
+const icons={
+spark:'M10 3Q11 12 20 13Q11 14 10 23Q9 14 1 13Q9 12 10 3ZM19 1V8M15.5 4.5H22.5',
+home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',grid:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+bolt:'M14 2L4 14H11L10 22L20 10H13Z',note:'M4 3H20V15L14 21H4ZM14 21V15H20M8 8H16M8 12H12',
+sheet:'M3 4H21V20H3ZM3 9H21M3 14H21M9 9V20M15 9V20',file:'M5 2H14L20 8V22H5ZM14 2V8H20M9 13H16M9 17H14',
+mail:'M2 5H22V19H2ZM2 6L12 13L22 6',pc:'M2 4H22V17H2ZM12 17V21M7 21H17',plus:'M4 12H20M12 4V20',
+arrow:'M12 20V4M5 11L12 4L19 11',go:'M5 19L19 5M7 5H19V17',x:'M5 5L19 19M5 19L19 5',menu:'M3 6H21M3 12H21M3 18H21',
+help:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M9 9C9 5 16 5 15 10C15 12 12 12 12 14M12 17V17.2',
+mic:'M9 5A3 3 0 0 1 15 5V12A3 3 0 0 1 9 12ZM5 11V12A7 7 0 0 0 19 12V11M12 19V22',clip:'M20 11L11 20C5 25 -2 17 4 11L13 2C18 -2 24 5 19 9L10 18C7 20 5 17 7 15L16 6'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="'+icons[k]+'"/></svg>'
+for(const el of document.querySelectorAll('[data-i]'))el.insertAdjacentHTML('afterbegin',icon(el.dataset.i))
+for(let i=0;i<36;i++)$('art').insertAdjacentHTML('beforeend','<path fill="none" stroke="url(#g)" opacity=".32" d="M-10 '+(70+i*4)+' C190 '+(46+i*8)+' 198 '+(350-i*7)+' 510 175 S930 '+(390-i*9)+' 1210 '+(42+i*5)+'"/>')
+for(const [action,k,title,sub,bg,fg] of [
+ ['excel','sheet','Excel match','Sales & audit quantity','#def7ee','#078b63'],['pdf','file','PDF tools','Merge or extract pages','#ffe9e7','#da5146'],['write','mail','Draft a message','Gmail or WhatsApp','#e2efff','#3376df'],['ai','spark','AI chat','Ask, write or translate','#eee7ff','#7645d7']
+])$('cards').insertAdjacentHTML('beforeend','<button class="card" data-do="'+action+'">'+icon('go')+'<span class="tile" style="--tint:'+bg+';--tone:'+fg+'">'+icon(k)+'</span><b>'+title+'</b><small>'+sub+'</small></button>')
+const body=$('content'),out=$('result'),q=$('q'),dlg=$('dialog')
+function el(tag,text='',parent=body,cls=''){let n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n}
+function btn(txt,fn,p=body,cls='soft'){let b=el('button',txt,p,cls);b.type='button';b.onclick=fn;return b}
+function link(txt,url,p=body){let a=el('a',txt+' ↗',p,'line');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function field(name,type='text',val='',p=body){let l=el('label',name,p),n=el(type==='textarea'?'textarea':'input','',l);if(n.tagName==='INPUT')n.type=type;n.value=val;return n}
+function select(title,items,p=body){let n=el('select','',el('label',title,p));for(let s of items)n.add(new Option(s));return n}
+function panel(title){$('title').textContent=title;body.replaceChildren();notice('');if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function notice(t){$('notice').textContent=t}
+function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{notice('Storage full ya disabled hai.');return false}}
+function copy(text,p){btn('Copy text',async e=>{try{await navigator.clipboard.writeText(text);e.target.textContent='Copied'}catch{e.target.textContent='Select text and press Ctrl+C'}},p)}
+$('close').onclick=()=>dlg.close()
+$('menu').onclick=()=> $('side').classList.add('open')
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('side').classList.remove('open')
+ const a=e.target.closest('[data-do]');if(a)actions[a.dataset.do]()})
+if(cfg)$('mode').textContent='Windows mode'
 const web=[
 ['Gmail','mail.google.com','mail|email|inbox|मेल|जीमेल'],
 ['WhatsApp','web.whatsapp.com','whatsapp web|chat|वाट्सऐप'],
@@ -19,15 +106,113 @@ const web=[
 ['Excel Online','www.microsoft365.com/launch/excel','excel|एक्सेल'],
 ['Google Docs','docs.google.com','docs|document'],
 ['GitHub','github.com','github'],
-['Calendar','calendar.google.com','calendar|meeting|कैलेंडर']]
+['Calendar','calendar.google.com','calendar|meeting|कैलेंडर'],
+['YouTube','www.youtube.com','youtube|यूट्यूब'],['Maps','maps.google.com','google maps|map'],['Odoo','www.odoo.com','erp'],['ChatGPT','chatgpt.com','chat gpt'],['Google','www.google.com','google'],['Canva','www.canva.com','canva'],['LinkedIn','www.linkedin.com','linkedin'],['Outlook','outlook.live.com','outlook'],['Teams','teams.microsoft.com','teams'],['Word Online','www.microsoft365.com/launch/word','word'],['Meet','meet.google.com','google meet']]
 const apps=[...(cfg?.apps||[]).map(name=>({name,key:'pc/'+name})),...web.map(([name,url,aliases])=>({name,key:'web/'+name,url:'https://'+url,aliases:aliases.split('|')}))]
 const norm=s=>s.toLowerCase().trim().split(/\s+/).filter(x=>!['please','open','khol','kholo','kholna','karo','do','chalao','खोलो','खोल','दो','चलाओ','करो'].includes(x)).join(' ')
-let memory={}
-try{memory=JSON.parse(localStorage.getItem('anurag1')||'{}')}catch{}
-function saved(){ $('saved').textContent=Object.entries(memory).map(([k,v])=>k+' → '+v).join(' • ') }
-function save(){try{localStorage.setItem('anurag1',JSON.stringify(memory));saved();$('status').textContent='Commands update ho gayi.'}catch{$('status').textContent='Browser storage available nahi hai.'}}
-$('forget').onclick=()=>{memory={};save()}
-saved()
+function custom(url){
+ try{let u=new URL(url);if(u.protocol==='https:'&&!u.username&&!u.password)return {name:u.hostname,url:u.href,key:u.href}}catch{}
+}
+function openApp(app,p){
+ if(app.url)return link(app.name,app.url,p)
+ btn('Launch '+app.name,async e=>{
+ try{let r=await fetch('/launch',{method:'POST',headers:{'X-Session':cfg.token},body:app.name});if(!r.ok)throw Error();e.target.textContent='Requested • '+app.name}
+ catch{e.target.textContent='Launch failed. Restart Start.cmd'}},p)
+}
+function listApps(teach=false){
+ panel(teach?'My shortcuts':'All apps')
+ const memory=read('anurag1')
+ if(teach){
+ el('p','Apna phrase likhein, phir ek app select karein. Shortcuts isi browser mein save hote hain.')
+ for(let [k,v] of Object.entries(memory)){let row=el('div',k+' → '+v);btn('Remove',()=>{delete memory[k];if(save('anurag1',memory))listApps(true)},row)}
+ }
+ const phrase=teach?field('Command • e.g. office kholo'):null
+ if(teach){
+ const site=field('Custom website (optional) • https://…','url')
+ btn('Save website shortcut',()=>{
+ const k=norm(phrase.value),web=custom(site.value)
+ if(!web||!k||k.length>80||k==='__proto__')return notice('Command aur valid HTTPS website daalein.')
+ if(save('anurag1',{...memory,[k]:web.url}))listApps(true)
+ })
+ el('small','Sirf trusted links save karein. Password ya private token waale URLs avoid karein.')
+ el('hr')
+ }
+ const search=field('Find app','search'),list=el('div')
+ function draw(){list.replaceChildren()
+ for(let app of apps.filter(a=>a.name.toLowerCase().includes(search.value.toLowerCase()))){
+ if(!teach)openApp(app,list)
+ else btn(app.name,()=>{let k=norm(phrase.value);if(!k||k.length>80||k==='__proto__')return notice('Short command likhein.')
+ if(save('anurag1',{...memory,[k]:app.key}))listApps(true)},list)
+ }
+ if(!list.children.length)el('p','No matching app.',list)
+ }
+ search.oninput=draw;draw()
+}
+function notes(){
+ panel('My notes')
+ el('p','Notes is browser mein save honge. Shared device par private information save na karein.')
+ const data=read('anuragNotes')
+ let n=field('Note','textarea',q.value.replace(/^(note|नोट)\s*[:\-]?\s*/i,''))
+ btn('Save note',()=>{if(!n.value.trim())return notice('Note likhein.');data[Date.now()]=n.value;if(save('anuragNotes',data)){q.value='';notes()}},body,'primary')
+ for(let [key,val] of Object.entries(data).reverse()){
+ el('hr');el('small',new Date(+key).toLocaleString());el('pre',val);copy(val,body)
+ btn('Delete',()=>{if(confirm('Delete this note?')){delete data[key];if(save('anuragNotes',data))notes()}})
+ }
+}
+function write(){
+ panel('Draft a message')
+ const target=select('App',/whats|वाट्स/i.test(q.value)?['WhatsApp','Gmail']:['Gmail','WhatsApp'])
+ const to=field('To'),subject=field('Subject'),msg=field('Message','textarea',q.value.replace(/^(email|gmail|mail|whatsapp)\s*[:\-]?\s*/i,''))
+ let area=el('div')
+ function change(){area.replaceChildren();subject.parentNode.hidden=target.value==='WhatsApp';to.placeholder=subject.parentNode.hidden?'Country code + phone (optional)':'Email address (optional)'}
+ change();target.onchange=change;to.oninput=subject.oninput=msg.oninput=change
+ el('small','Open karne par draft selected service ko milega. Send aap khud karenge.')
+ btn('Prepare draft',()=>{
+ change();let t=to.value.trim()
+ if(target.value==='Gmail'){
+ if(t&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t))return notice('Email address check karein.')
+ link('Open Gmail draft','https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to:t,su:subject.value,body:msg.value}),area)}
+ else{let phone=t.replace(/[ +()-]/g,'');if(t&&!/^\d{7,15}$/.test(phone))return notice('Country code ke saath number likhein.')
+ link('Open WhatsApp','https://wa.me/'+phone+'?text='+encodeURIComponent(msg.value),area)}
+ notice('');copy(msg.value,area)
+ },body,'primary')
+}
+function pc(){
+ panel('Windows setup')
+ el('p',cfg?'Windows mode • '+cfg.apps.length+' Start Menu shortcuts. Sirf trusted apps launch karein.':'GitHub Pages se web apps khulti hain. Windows apps ke liye laptop par local copy chalayein.')
+ link('Download project ZIP','https://github.com/anuragpatel7444-png/Anurag-AI/archive/refs/heads/main.zip')
+ link('Python 3','https://www.python.org/downloads/windows/')
+ el('p','ZIP extract karein. Python 3 installed ho to Start.cmd double-click karein. Terminal khula rakhein. Naya dashboard Windows mode mein khulega. Band karne ke liye Ctrl+C.')
+ el('small','Saved commands aur notes web aur PC par alag hain. Updated version ke liye latest ZIP extract karein.')
+}
+function ai(){
+ panel('AI chat')
+ let prompt=field('Your prompt','textarea',q.value)
+ el('p','ChatGPT ke liye Copy dabayein, phir ChatGPT mein paste karein. Prompt automatically share nahi hota.')
+ btn('Copy',async()=>{try{await navigator.clipboard.writeText(prompt.value);notice('Copied • ChatGPT mein paste karein.')}catch{prompt.select();notice('Press Ctrl+C')}})
+ link('Open ChatGPT','https://chatgpt.com/')
+ el('hr');el('h3','Local AI • optional')
+ el('p','Windows mode mein Ollama aur downloaded local model chahiye. 8 GB RAM par model slow ho sakta hai.')
+ if(!cfg){btn('Windows setup',pc);return}
+ link('Ollama','https://ollama.com/')
+ let answer=el('pre'),history=[]
+ btn('Ask local AI',async e=>{
+ if(!prompt.value.trim())return notice('Prompt likhein.')
+ let b=e.target;b.disabled=true;answer.textContent='Thinking…'
+ try{let messages=[...history,{role:'user',content:prompt.value}]
+ let r=await fetch('/chat',{method:'POST',headers:{'X-Session':cfg.token},body:JSON.stringify(messages)})
+ if(!r.ok)throw Error()
+ let data=await r.json()
+ answer.textContent=data.model+' • '+data.answer
+ history=[...messages,{role:'assistant',content:data.answer}].slice(-4)
+ prompt.value='';notice('Follow-up likhein. Window close karne par chat clear hogi.')
+ }catch{answer.textContent='Local AI unavailable. Latest Start.cmd, Ollama aur downloaded small model check karein.'}finally{b.disabled=false}
+ },body,'primary')
+}
+function help(){panel('What can I do?');el('p','Apps ko “aur” se jodein. “Sales Qty match phir email draft” se do steps milenge. My shortcuts mein apni HTTPS website bhi add karein. “Gmail aur Drive kholo” par dono buttons milenge. “Search Lucknow”, “note: audit Tuesday”, “PDF merge”, “email” aur “sales qty” bhi try karein.')
+ el('p','Voice input browser support par depend karta hai. Microphone use karne par browser voice service audio process kar sakti hai.')
+ el('p','Ye assistant screen control, background typing ya automatic sending nahi karta. Free-form questions ke liye AI chat use karein. Files apne aap chat mein nahi jaati.')}
+const actions={home:()=>q.focus(),new:()=>{out.replaceChildren();q.value='';q.focus()},ai,apps:()=>listApps(),notes,shortcuts:()=>listApps(true),write,pc,help,excel,pdf,files:()=>{panel('Choose a file task');btn('Excel • match quantities',excel);btn('PDF • merge or extract',pdf)}}
 function grams(s){let t=' '+s+' ',set=new Set();for(let i=1;i<t.length;i++)set.add(t.slice(i-1,i+1));return set}
 function nearest(s){
  if(!s)return
@@ -38,38 +223,167 @@ function nearest(s){
   const b=grams(example), score=2*[...a].filter(x=>b.has(x)).length/(a.size+b.size)
   if(score>best){best=score;choice=app}
  }
- for(const [phrase,key] of Object.entries(memory))compare(phrase,apps.find(x=>x.key===key))
+ for(const [phrase,key] of Object.entries(read("anurag1")))compare(phrase,apps.find(x=>x.key===key))
  for(const app of apps)for(const word of [app.name,...(app.aliases||[])])compare(norm(word),app)
  return choice
 }
 function button(label,fn,parent){const b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
-function show(list,teach=false){
- const box=$('plan'), phrase=norm($('q').value)
- box.hidden=false;box.textContent='Suggestion check karein. Har app apne button se khulegi.'
- $('status').textContent=''
- for(const app of new Set(list)){
- button('Open '+app.name+(app.url?' ↗':' • PC'),async()=>{
- if(app.url){window.open(app.url,'_blank','noopener,noreferrer');return}
- try{let r=await fetch('/launch',{method:'POST',headers:{'X-Session':cfg.token},body:app.name});if(!r.ok)throw Error();$('status').textContent='Launch request bhej di.'}
- catch{$('status').textContent='App nahi khuli. Start.cmd dobara chalayein.'}
- },box)}
- if(teach&&phrase)button('“'+phrase+'” yaad rakhein',()=>{memory[phrase]=list[0].key;save()},box)
- box.scrollIntoView({block:'nearest'})
+function plan(){
+ let raw=q.value.trim();out.replaceChildren()
+ if(!raw)return help()
+ if(/^[+-]?[0-9.]+\s*[-+*/×÷]\s*[+-]?[0-9.]+$/.test(raw)){
+ let [,a,op,b]=raw.match(/^([+-]?[0-9.]+)\s*([-+*/×÷])\s*([+-]?[0-9.]+)$/)
+ const v=({'+':+a + +b,'-':a-b,'*':a*b,'×':a*b,'/':a/b,'÷':a/b})[op]
+ el('b',Number.isFinite(v)?raw+' = '+Number(v.toPrecision(13)):'Check the numbers and divisor.',out);return
+ }
+ let memory=read('anurag1')
+ let find=s=>custom(memory[norm(s)])||custom(s)||apps.find(a=>a.key===memory[norm(s)])||apps.find(a=>[a.name,...a.aliases||[]].some(v=>norm(v)===norm(s)))
+ let matches=raw.split(/\s+(?:aur|and|और)\s+|[+,]/i).map(find)
+ if(find(raw))matches=[find(raw)]
+ if(matches.every(Boolean)){el('b','Select app to open',out);let row=el('div','',out);for(let app of new Set(matches))openApp(app,row);return}
+ const parts=raw.split(/\s+(?:aur|and|और|phir|then|फिर)\s+/i)
+ const tools=[[/pdf|पीडीएफ/i,'PDF tools',pdf],[/mail|whatsapp|message|मेल|मैसेज/i,'Draft message',write],[/qty|quantity|sales|audit|product list|excel|xlsx|एक्सेल|ऑडिट/i,'Excel match',excel],[/notes?|नोट/i,'Notes',notes],[/chat|translate|summary/i,'AI chat',ai]]
+ if(parts.length>1&&!/^(note|नोट|search|google|youtube|maps|खोजो)\s/i.test(raw)){
+ let steps=parts.map(part=>find(part)||tools.find(t=>t[0].test(part)))
+ if(steps.every(Boolean)){
+ el('b','Task plan • review each step',out)
+ steps.forEach((step,i)=>{
+ let row=el('div',(i+1)+'. '+parts[i]+'  ',out)
+ if(step.key)openApp(step,row)
+ else btn(step[1],()=>{let original=q.value;q.value=parts[i];step[2]();q.value=original},row)
+ })
+ el('small','Files aur results agle tool mein manually add karein.',out);return
+ }}
+ if(/^(note|नोट)\b|^नोट/i.test(raw))return notes()
+ if(/^(search|google|youtube|maps|खोजो)\s+/i.test(raw)){
+ let [service,...words]=raw.split(/\s+/);let url=({youtube:'https://www.youtube.com/results?search_query=',maps:'https://maps.google.com/?q='})[service.toLowerCase()]||'https://www.google.com/search?q='
+ return link('Search '+service+' • '+words.join(' '),url+encodeURIComponent(words.join(' ')),out)}
+ if(/pdf|पीडीएफ/i.test(raw))return pdf()
+ if(/qty|quantity|sales|audit|product list|excel|xlsx|एक्सेल|ऑडिट/i.test(raw))return excel()
+ if(/mail|whatsapp|message|मेल|मैसेज/i.test(raw))return write()
+ if(/^(ai |translate|summar|लिखो)/i.test(raw))return ai()
+ const approx=nearest(norm(raw))
+ if(approx){el('small','Did you mean this app?',out);openApp(approx,out)}
+ el('div','Is request ke liye tool chunein',out);el('small','Koi action abhi nahi hua.',out)
+ btn('AI chat',ai,out,'primary');link('Search Google','https://www.google.com/search?q='+encodeURIComponent(raw),out);btn('All apps',actions.apps,out)
 }
-$('ask').onsubmit=e=>{
- e.preventDefault()
- let raw=$('q').value, known=apps.find(x=>x.key===memory[norm(raw)])
- let list=known?[known]:raw.split(/\s+(?:aur|and|और)\s+|[, +]*\+[ ,]*|,/i).map(x=>nearest(norm(x)))
- if(list.includes(undefined)){$('plan').hidden=true;$('status').textContent='Match nahi mila. Neeche se app select karke command sikhayein.';return}
- show(list)
+$('ask').onsubmit=e=>{e.preventDefault();plan()}
+q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();plan()}}
+q.oninput=()=>out.replaceChildren()
+for(let s of ['Gmail aur Drive kholo','Sales Qty match karo','PDF merge karo','Search Fatehpur','PDF merge phir email draft'])btn(s,()=>{q.value=s;plan()},$('examples'))
+$('mic').onclick=()=>{
+ panel('Voice input')
+ el('p','Browser voice service audio process kar sakti hai. Bolne ke baad command check karke Plan task dabayein.')
+ let Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech)return notice('Voice unavailable. Keyboard ya Windows + H try karein.')
+ let lang=select('Language',['Hindi','English (India)'])
+ btn('Start listening',e=>{
+ let b=e.target,r=new Speech();r.lang=lang.value==='Hindi'?'hi-IN':'en-IN';b.disabled=true;notice('Listening…')
+ r.onresult=x=>{if(dlg.open&&body.contains(b)){q.value=x.results[0][0].transcript;out.replaceChildren();dlg.close()}}
+ r.onerror=()=>notice('Voice unavailable. Microphone permission check karein ya type karein.')
+ r.onend=()=>{b.disabled=false;if($('notice').textContent==='Listening…')notice('Try again.')}
+ dlg.addEventListener('close',()=>r.abort(),{once:true});r.start()
+ },body,'primary')
 }
-$('q').oninput=()=>{$('plan').hidden=true;$('status').textContent=''}
-function draw(){
- const result=apps.filter(a=>a.name.toLowerCase().includes($('filter').value.toLowerCase()))
- $('count').textContent='Apps  ·  '+result.length;$('grid').replaceChildren()
- for(const app of result){const b=button(app.name,()=>show([app],true),$('grid'));b.append(document.createElement('small'));b.lastChild.textContent=app.url?'Web ↗':'Windows'}
+const libs={ExcelJS:['exceljs@4.4.0/dist/exceljs.min.js','Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz'],PDFLib:['pdf-lib@1.17.1/dist/pdf-lib.min.js','weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI']}
+async function lib(k){
+ if(window[k])return
+ await new Promise((ok,fail)=>{let s=document.createElement('script');s.integrity='sha384-'+libs[k][1];s.crossOrigin='anonymous';s.src='https://cdn.jsdelivr.net/npm/'+libs[k][0];s.onload=ok;s.onerror=()=>fail(Error('Library unavailable. Internet check karein.'));document.head.append(s)})
 }
-$('filter').oninput=draw;draw()
-$('mode').textContent=cfg?'Local • Windows':'Web mode'
-$('note').textContent=cfg?'Start Menu se '+cfg.apps.length+' shortcuts mile. Sirf pehchaani hui apps kholein. Band karne ke liye terminal mein Ctrl+C dabayein.':'Windows apps ke liye PC par Start.cmd chalayein. Web aur local mode ki saved commands alag hain.'
+function files(name,ext,multi=false){let f=field(name,'file');f.accept=ext;f.multiple=multi;return f}
+function download(bytes,name,p){
+ const a=el('a','Download '+name,p,'primary');a.href=URL.createObjectURL(new Blob([bytes]));a.download=name
+ dlg.addEventListener('close',()=>URL.revokeObjectURL(a.href),{once:true})
+}
+function task(txt,fn,p=body){
+ btn(txt,async e=>{let b=e.target;b.disabled=true;notice('Processing…')
+ try{await fn();if(body.contains(b))notice('')}catch(err){if(body.contains(b))notice(err.message.slice(0,200))}finally{b.disabled=false}},p,'primary')
+}
+function pdf(){
+ panel('PDF tools')
+ el('p','Ek PDF se pages nikaalein ya multiple PDFs merge karein. Files browser mein process hongi. Total 25 MB tak.')
+ const f=files('Select PDF files','.pdf',true),range=field('Single PDF • pages e.g. 1,3-5 (blank = all)'),order=el('div'),res=el('div')
+ let all=[]
+ function draw(){
+ order.replaceChildren();res.replaceChildren();range.parentNode.hidden=all.length!==1
+ all.forEach((v,i)=>{let row=el('div',(i+1)+'. '+v.name,order);if(i)btn('Move up',()=>{[all[i-1],all[i]]=[all[i],all[i-1]];draw()},row)})
+ }
+ f.onchange=()=>{all=Array.from(f.files);draw()};range.oninput=()=>res.replaceChildren()
+ task('Create PDF',async()=>{
+ res.replaceChildren()
+ if(!all.length||all.reduce((s,f)=>s+f.size,0)>25e6)throw Error('Select PDFs up to 25 MB.')
+ await lib('PDFLib')
+ let doc=await PDFLib.PDFDocument.create()
+ for(let file of all){
+ let src=await PDFLib.PDFDocument.load(await file.arrayBuffer()),ids=src.getPageIndices()
+ if(all.length===1&&range.value.trim()){
+ ids=[]
+ for(let item of range.value.split(',')){
+ let m=item.trim().match(/^(\d+)(?:-(\d+))?$/),a=Number(m?.[1]),b=Number(m?.[2]||a)
+ if(!a||b<a||b>src.getPageCount()||ids.length+b-a>=2000)throw Error('Page range check karein.')
+ for(let i=a;i<=b;i++)ids.push(i-1)
+ }}
+ for(let page of await doc.copyPages(src,ids))doc.addPage(page)
+ }
+ el('p',doc.getPageCount()+' pages ready',res);download(await doc.save(),'Anurag.pdf',res)
+ })
+}
+function key(s){return String(s??'').trim().replace(/\s+/g,' ').toLowerCase()}
+function plain(c){let v=c.value;if(c.type===6||c.formula)v=c.result;return typeof v==='object'&&v!==null?c.text:v??''}
+async function table(f){
+ let wb=new ExcelJS.Workbook();await wb.xlsx.load(await f.arrayBuffer())
+ let sh=wb.worksheets[0];if(!sh||sh.rowCount>50000||sh.columnCount>250||sh.rowCount*sh.columnCount>500000)throw Error('Smaller sheet select karein.')
+ let rows=[]
+ sh.eachRow((row,i)=>{let vals=Array.from({length:sh.columnCount},(_,j)=>plain(row.getCell(j+1)));if(vals.some(x=>key(x)))rows.push({i,vals})})
+ let head=rows.shift();if(!head||!rows.length)throw Error('Header aur data rows zaroori hain.')
+ return {rows,headers:head.vals.map((x,i)=>(i+1)+' • '+(x||'Unnamed')),name:sh.name}
+}
+function excel(){
+ panel('Excel match')
+ el('p','Product List aur Sales ya Audit ki .xlsx file select karein. First sheet, first non-empty row as headers. Formulas ke liye saved results zaroori hain. Files browser mein process hongi. Output ek nayi values-only report hogi.')
+ const a=files('1. Product List','.xlsx'),b=files('2. Sales / Audit','.xlsx'),kind=select('Add column',/audit|ऑडिट/i.test(q.value)?['Audit Qty','Sales Qty','Purchase Qty']:['Sales Qty','Audit Qty','Purchase Qty'])
+ const area=el('div')
+ a.onchange=b.onchange=kind.onchange=()=>area.replaceChildren()
+ task('Read columns',async()=>{
+ area.replaceChildren()
+ if(!a.files.length||!b.files.length||a.files[0].size+b.files[0].size>12e6)throw Error('Dono files select karein. Total 12 MB tak.')
+ await lib('ExcelJS')
+ let products=await table(a.files[0]),source=await table(b.files[0])
+ function col(txt,s,pat){let n=select(txt+' • '+s.name,s.headers,area);n.selectedIndex=Math.max(0,s.headers.findIndex(x=>pat.test(x)));return n}
+ let re=/product|sku|item|variant/i,pk=col('Product List key',products,re),sk=col('Quantity file key',source,re),sq=col('Quantity',source,/qty|quantity|units/i)
+ el('small','Dono files mein same ID ya product name chunein. Case aur extra spaces ignore honge. Repeated source quantities add hongi. Duplicate list keys aur invalid values Review sheet mein rahengi.',area)
+ let result=el('div','',area);pk.onchange=sk.onchange=sq.onchange=()=>result.replaceChildren()
+ task('Match & create Excel',async()=>{
+ result.replaceChildren()
+ if(sq.selectedIndex===sk.selectedIndex)throw Error('Key aur Quantity alag columns chunein.')
+ let sums=new Map(),counts=new Map(),invalid=new Set()
+ let wb=new ExcelJS.Workbook(),main=wb.addWorksheet('Product List'),review=wb.addWorksheet('Review')
+ main.addRow([...products.headers.map(h=>h.split(' • ').slice(1).join(' • ')),kind.value,'Match status'])
+ review.addRow(['Source','Row','Key','Quantity','Reason'])
+ for(let {vals} of products.rows){let k=key(vals[pk.selectedIndex]);counts.set(k,(counts.get(k)||0)+1)}
+ for(let {i,vals} of source.rows){
+ let name=vals[sk.selectedIndex],k=key(name),v=vals[sq.selectedIndex],s=String(v).trim()
+ let good=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(s)&&Number.isFinite(+s)
+ if(!good)invalid.add(k)
+ let reason=!k?'Blank key':!good?'Invalid quantity':!counts.has(k)?'Unmatched':counts.get(k)>1?'Duplicate list key':''
+ if(reason)review.addRow(['Qty file',i,name,v,reason])
+ if(k&&good)sums.set(k,(sums.get(k)||0)+Number(s))
+ }
+ let matched=0
+ for(let {i,vals} of products.rows){
+ let name=vals[pk.selectedIndex],k=key(name)
+ let status=!k?'Blank key':counts.get(k)>1?'Duplicate list key':invalid.has(k)?'Invalid quantity':!sums.has(k)?'No match':'Matched'
+ let ok=status==='Matched';if(ok)matched++;else review.addRow(['Product List',i,name,'',status])
+ main.addRow([...vals,ok?sums.get(k):null,status])
+ }
+ for(let sh of [main,review]){
+ sh.views=[{state:'frozen',ySplit:1}];sh.autoFilter={from:{row:1,column:1},to:{row:sh.rowCount,column:sh.columnCount}}
+ sh.columns.forEach(c=>c.width=24);sh.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF4338CA'}}})
+ }
+ el('p',matched+' / '+products.rows.length+' matched • '+(review.rowCount-1)+' review rows',result)
+ download(await wb.xlsx.writeBuffer(),'Product_Match.xlsx',result)
+ },area)
+ },body)
+ body.append(area)
+}
 </script></html>
