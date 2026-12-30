@@ -1,0 +1,75 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anurag • App Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#162f42;font:16px/1.55 "Segoe UI",sans-serif}main{width:min(880px,92%);margin:32px auto}header,form,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin-bottom:38px;font-weight:bold}small{font-size:13px;color:#446478}strong{background:#c7f6e4;color:#075b49;border-radius:24px;padding:6px 15px;font-size:13px}section{padding:clamp(18px,4vw,38px);background:#102f43;color:white;border-radius:24px}h1{font-size:clamp(26px,5vw,40px);letter-spacing:-1px;margin:0 0 18px}input,button{font:inherit;border:0;border-radius:12px;padding:13px 16px}input{flex:1;min-width:0;width:100%;border:1px solid #d7e0eb}button{cursor:pointer;color:#083a35;background:#68e0b7;font-weight:600}button:hover{filter:brightness(.94)}p{margin:12px 0 0}section p{color:#cae3ed;font-size:14px}.row{margin:24px 0 14px}.row input{max-width:220px;padding:9px 12px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(173px,100%),1fr));gap:12px}#grid button{text-align:left;color:#173a55;background:white;border:1px solid #dee6ed;overflow-wrap:anywhere}small{display:block;font-weight:400}#plan,details{padding:18px;background:white;border-radius:16px;margin-top:16px}#plan button{margin:10px 8px 0 0}summary{cursor:pointer;font-weight:bold}#forget{margin-top:12px;background:#edf2f6}#status{color:#17685b}footer{margin:24px 0;color:#4a6375;font-size:14px}
+</style>
+<main><header>◈ &nbsp; ANURAG &nbsp; / &nbsp; App Assistant <strong id="mode"></strong></header>
+<section><h1>Kaunsi app kholni hai?</h1><form id="ask"><input id="q" aria-label="Command" maxlength="160" placeholder="Gmail aur Drive kholo" required autocomplete="off"><button>Plan dekhein →</button></form><p>Try karein &nbsp; “मेल खोलो” &nbsp; · &nbsp; “spreadsheet kholo” &nbsp; · &nbsp; “WhatsApp aur Gmail”</p></section>
+<div id="plan" hidden></div><p id="status" role="status"></p>
+<div class="row"><b id="count"></b><input id="filter" type="search" placeholder="App dhoondhein" aria-label="Search apps"></div><div id="grid"></div>
+<details><summary>Apni command kaise sikhayein?</summary><p>Command likhein, phir neeche se ek app select karein. “Yaad rakhein” se pairing is browser mein save hogi. Agli baar assistant milti-julti command par bhi suggestion de sakta hai. Private data ya password na likhein.</p><div id="saved"></div><button id="forget">Saved commands hataayein</button></details>
+<footer id="note"></footer></main>
+<script>
+const cfg=/*CONFIG*/null, $=id=>document.getElementById(id)
+const web=[
+['Gmail','mail.google.com','mail|email|inbox|मेल|जीमेल'],
+['WhatsApp','web.whatsapp.com','whatsapp web|chat|वाट्सऐप'],
+['Google Drive','drive.google.com','drive|files|ड्राइव'],
+['Google Sheets','sheets.google.com','sheets|spreadsheet|sheet|शीट'],
+['Excel Online','www.microsoft365.com/launch/excel','excel|एक्सेल'],
+['Google Docs','docs.google.com','docs|document'],
+['GitHub','github.com','github'],
+['Calendar','calendar.google.com','calendar|meeting|कैलेंडर']]
+const apps=[...(cfg?.apps||[]).map(name=>({name,key:'pc/'+name})),...web.map(([name,url,aliases])=>({name,key:'web/'+name,url:'https://'+url,aliases:aliases.split('|')}))]
+const norm=s=>s.toLowerCase().trim().split(/\s+/).filter(x=>!['please','open','khol','kholo','kholna','karo','do','chalao','खोलो','खोल','दो','चलाओ','करो'].includes(x)).join(' ')
+let memory={}
+try{memory=JSON.parse(localStorage.getItem('anurag1')||'{}')}catch{}
+function saved(){ $('saved').textContent=Object.entries(memory).map(([k,v])=>k+' → '+v).join(' • ') }
+function save(){try{localStorage.setItem('anurag1',JSON.stringify(memory));saved();$('status').textContent='Commands update ho gayi.'}catch{$('status').textContent='Browser storage available nahi hai.'}}
+$('forget').onclick=()=>{memory={};save()}
+saved()
+function grams(s){let t=' '+s+' ',set=new Set();for(let i=1;i<t.length;i++)set.add(t.slice(i-1,i+1));return set}
+function nearest(s){
+ if(!s)return
+ let best=.57,choice
+ const a=grams(s)
+ function compare(example,app){
+  if(!app)return
+  const b=grams(example), score=2*[...a].filter(x=>b.has(x)).length/(a.size+b.size)
+  if(score>best){best=score;choice=app}
+ }
+ for(const [phrase,key] of Object.entries(memory))compare(phrase,apps.find(x=>x.key===key))
+ for(const app of apps)for(const word of [app.name,...(app.aliases||[])])compare(norm(word),app)
+ return choice
+}
+function button(label,fn,parent){const b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
+function show(list,teach=false){
+ const box=$('plan'), phrase=norm($('q').value)
+ box.hidden=false;box.textContent='Suggestion check karein. Har app apne button se khulegi.'
+ $('status').textContent=''
+ for(const app of new Set(list)){
+ button('Open '+app.name+(app.url?' ↗':' • PC'),async()=>{
+ if(app.url){window.open(app.url,'_blank','noopener,noreferrer');return}
+ try{let r=await fetch('/launch',{method:'POST',headers:{'X-Session':cfg.token},body:app.name});if(!r.ok)throw Error();$('status').textContent='Launch request bhej di.'}
+ catch{$('status').textContent='App nahi khuli. Start.cmd dobara chalayein.'}
+ },box)}
+ if(teach&&phrase)button('“'+phrase+'” yaad rakhein',()=>{memory[phrase]=list[0].key;save()},box)
+ box.scrollIntoView({block:'nearest'})
+}
+$('ask').onsubmit=e=>{
+ e.preventDefault()
+ let raw=$('q').value, known=apps.find(x=>x.key===memory[norm(raw)])
+ let list=known?[known]:raw.split(/\s+(?:aur|and|और)\s+|[, +]*\+[ ,]*|,/i).map(x=>nearest(norm(x)))
+ if(list.includes(undefined)){$('plan').hidden=true;$('status').textContent='Match nahi mila. Neeche se app select karke command sikhayein.';return}
+ show(list)
+}
+$('q').oninput=()=>{$('plan').hidden=true;$('status').textContent=''}
+function draw(){
+ const result=apps.filter(a=>a.name.toLowerCase().includes($('filter').value.toLowerCase()))
+ $('count').textContent='Apps  ·  '+result.length;$('grid').replaceChildren()
+ for(const app of result){const b=button(app.name,()=>show([app],true),$('grid'));b.append(document.createElement('small'));b.lastChild.textContent=app.url?'Web ↗':'Windows'}
+}
+$('filter').oninput=draw;draw()
+$('mode').textContent=cfg?'Local • Windows':'Web mode'
+$('note').textContent=cfg?'Start Menu se '+cfg.apps.length+' shortcuts mile. Sirf pehchaani hui apps kholein. Band karne ke liye terminal mein Ctrl+C dabayein.':'Windows apps ke liye PC par Start.cmd chalayein. Web aur local mode ki saved commands alag hain.'
+</script></html>
