@@ -1,4 +1,5 @@
 """Serve one local session. Only shortcuts in the Start Menu can be launched."""
+import http.client
 import os, json, webbrowser, secrets
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -18,9 +19,9 @@ def shortcuts():
     return apps
 
 class Handler(BaseHTTPRequestHandler):
-    def reply(self, status, data):
+    def reply(self, status, data, mime='text/html; charset=utf-8'):
         self.send_response(status)
-        self.send_header('Content-Type','text/html; charset=utf-8')
+        self.send_header('Content-Type',mime)
         self.send_header('Cache-Control','no-store')
         self.send_header('X-Frame-Options','DENY')
         self.end_headers()
@@ -32,13 +33,47 @@ class Handler(BaseHTTPRequestHandler):
         config = json.dumps(dict(token=self.server.token, apps=list(self.server.apps))).replace('<',r'\u003c')
         self.reply(200,self.server.page.replace('/*CONFIG*/null', config).encode())
 
+    def chat(self, messages):
+        if (not isinstance(messages, list) or not 1 <= len(messages) <= 5 or
+                any(not isinstance(m, dict) or set(m) != {'role','content'} or
+                    m['role'] not in ('user','assistant') or not isinstance(m['content'], str)
+                    for m in messages)):
+            return self.reply(400,b'')
+        def local(path, data=None):
+            conn = http.client.HTTPConnection('127.0.0.1',11434,timeout=150)
+            try:
+                conn.request('GET' if data is None else 'POST', path,
+                             None if data is None else json.dumps(data),
+                             {'Content-Type':'application/json'})
+                res = conn.getresponse()
+                if res.status != 200:
+                    raise ValueError()
+                return json.loads(res.read(2000000))
+            finally:
+                conn.close()
+        try:
+            models = [m for m in local('/api/tags')['models']
+                      if 0 < m.get('size',0) <= 1600000000 and 'cloud' not in m['name'].lower()
+                      and not m.get('remote_host') and 'embed' not in m['name'].lower()]
+            model = min(models, key=lambda m:m['size'])['name']
+            result = local('/api/chat',dict(model=model,messages=messages,stream=False,
+                           options=dict(num_ctx=2048,num_predict=400),keep_alive=0))
+            payload = json.dumps(dict(model=model,answer=result['message']['content'])).encode()
+            return self.reply(200,payload,'application/json')
+        except (OSError, KeyError, ValueError, TypeError, http.client.HTTPException):
+            return self.reply(503,b'')
+
     def do_POST(self):
-        if (self.path != '/launch' or self.headers.get('Host') != self.server.host
+        if (self.path not in ('/launch', '/chat') or self.headers.get('Host') != self.server.host
             or self.headers.get('Origin') != 'http://' + self.server.host
             or self.headers.get('X-Session') != self.server.token):
             return self.reply(403,b'')
         try:
             size = int(self.headers.get('Content-Length','0'))
+            if self.path == '/chat':
+                if not 0 < size <= 64000:
+                    return self.reply(400,b'')
+                return self.chat(json.loads(self.rfile.read(size)))
             if not 0 < size <= 2048:
                 return self.reply(400,b'')
             name = self.rfile.read(size).decode()
